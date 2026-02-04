@@ -11,6 +11,8 @@ function App() {
   }, []);
 
   const addTask = () => {
+    if (!task) return;
+
     fetch("http://localhost:5000/tasks", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -28,6 +30,7 @@ function App() {
       <input
         value={task}
         onChange={(e) => setTask(e.target.value)}
+        placeholder="Enter task"
       />
       <button onClick={addTask}>Add</button>
 
